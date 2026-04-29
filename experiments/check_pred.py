@@ -1,0 +1,10 @@
+import json, sys, io, os
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+p = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "artifacts", "predictions.json"), 'r', encoding='utf-8'))
+print('answer keys:', len(p.get('answer', {})))
+print('sp keys:', len(p.get('sp', {})))
+print('evidence keys:', len(p.get('evidence', {})))
+errs = sum(1 for v in p.get('answer', {}).values() if v in ('Error', 'Unknown', 'Parse Error', 'No JSON'))
+print(f'Error/Unknown answers: {errs}')
+evi0 = sum(1 for v in p.get('evidence', {}).values() if len(v) == 0)
+print(f'Empty evidence: {evi0}')

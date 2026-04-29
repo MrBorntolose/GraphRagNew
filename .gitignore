@@ -1,0 +1,33 @@
+tmp*
+*.json
+__pycache__
+.DS_Store
+*/__pycache__
+*/*.sh
+*/*.err
+*/*.out
+*/out
+
+# Large artifacts - regenerate from source data
+artifacts/para.sqlite3
+artifacts/para.sqlite3-shm
+artifacts/para.sqlite3-wal
+artifacts/para.index.partial2800k.sqlite3
+artifacts/precomputed_embs.pt
+artifacts/graphs_train.jsonl
+artifacts/graphs.jsonl
+artifacts/path_gat.pt
+artifacts/predictions.json
+artifacts/eval_metrics.json
+experiments/artifacts/
+experiments/pipeline_output.log
+experiments/console_status.txt
+experiments/experiment_log.json
+experiments/experience_knowledge.json
+experiments/optimization_proposals.json
+experiments/_*.py
+experiments/_*.txt
+
+# Source data files (too large for GitHub)
+para_with_hyperlink.jsonl
+data/
