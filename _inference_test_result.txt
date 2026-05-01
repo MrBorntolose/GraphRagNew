@@ -1,0 +1,5 @@
+Model cfg: {'emb_dim': 384, 'hidden_dim': 256, 'heads': 4}
+Model loaded successfully!
+Question: Who is the mother of the director of film Polish-Russian War (Film)?
+Graph: 43 nodes, 39 edges, 57 paths
+Inference test PASSED!

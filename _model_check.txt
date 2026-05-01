@@ -1,0 +1,3 @@
+Output shape: torch.Size([5])
+Total params: 8,573,698
+PASSED

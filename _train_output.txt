@@ -1,0 +1,18 @@
+=== STDOUT ===
+Using device: cuda
+Loading precomputed embeddings from C:\Users\ASUS\Downloads\2wikimultihop-main\2wikimultihop-main\artifacts\precomputed_embs.pt...
+Loading graphs...
+Calculating global positive weight...
+Dataset stats: 476344 pos, 384639 neg. Global pos_weight set to 0.81
+Starting training...
+epoch 1/2 train_loss=0.1862 val_loss=0.1332 val_f1=0.3246 val_rec=0.1938 val_prec=1.0000 lr=1.00e-04 (62.3s)
+
+=== STDERR ===
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Downloads\2wikimultihop-main\2wikimultihop-main\experiments\train_path_gat.py", line 435, in <module>
+    main()
+  File "C:\Users\ASUS\Downloads\2wikimultihop-main\2wikimultihop-main\experiments\train_path_gat.py", line 409, in main
+    print(f"  \u2713 New best val_f1: {best_val_f1:.4f}")
+UnicodeEncodeError: 'gbk' codec can't encode character '\u2713' in position 2: illegal multibyte sequence
+
+=== EXIT CODE: 1 ===

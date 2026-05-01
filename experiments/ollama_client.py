@@ -44,15 +44,23 @@ def ollama_chat_json(
             data = json.loads(raw)
             content = data["message"]["content"]
 
+            content = re.sub(r'<think>.*?</think>', '', content, flags=re.DOTALL)
+            content = content.strip()
+
             match = re.search(r'\{.*\}', content, re.DOTALL)
             if match:
                 clean_json_str = match.group(0)
                 try:
                     return json.loads(clean_json_str)
                 except json.JSONDecodeError:
-                    return {"answer": "Parse Error", "reasoning": content, "evidence_ids": []}
+                    clean_json_str = re.sub(r',\s*}', '}', clean_json_str)
+                    clean_json_str = re.sub(r',\s*]', ']', clean_json_str)
+                    try:
+                        return json.loads(clean_json_str)
+                    except json.JSONDecodeError:
+                        return {"answer": "Parse Error", "evidence_ids": [], "evidence_triples": []}
             else:
-                return {"answer": "No JSON", "reasoning": content, "evidence_ids": []}
+                return {"answer": "No JSON", "evidence_ids": [], "evidence_triples": []}
         except (urllib.error.URLError, TimeoutError, Exception) as e:
             last_error = e
             if attempt < max_retries:
@@ -65,7 +73,7 @@ def ollama_chat_json(
                 )
                 continue
 
-    return {"answer": "Error", "reasoning": f"Ollama timeout/error after {max_retries+1} attempts: {last_error}", "evidence_ids": []}
+    return {"answer": "Error", "evidence_ids": [], "evidence_triples": []}
 
 
 def classify_hyperlink_relation(

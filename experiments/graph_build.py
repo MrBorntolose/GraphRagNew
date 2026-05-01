@@ -25,7 +25,7 @@ _BGE_LOCAL_PATH = os.path.join(os.path.expanduser("~"), ".cache", "huggingface",
 # 核心开关：SOTA 模式 (开启 KNN 语义连边)
 # ==========================================
 CLEAN_GRAPH_MODE = False
-SEMANTIC_THRESHOLD = 0.72
+SEMANTIC_THRESHOLD = 0.65
 
 chunk_embedder = None
 CHUNK_DEVICE = None
@@ -94,7 +94,8 @@ def build_graph_for_sample(
         max_branch: int = 15,  # 增加分支宽度
         neg_per_pos: int = 3,
         use_ollama: bool = False,
-        ollama_cfg: Optional[OllamaConfig] = None
+        ollama_cfg: Optional[OllamaConfig] = None,
+        skip_knn: bool = False
 ) -> GraphSample:
     qid = sample.get("_id", "unknown")
     question = sample.get("question", "")
@@ -158,15 +159,16 @@ def build_graph_for_sample(
                     edges_list.append({"src": title, "dst": target, "rel": "hyperlink"})
 
     # 优化：基于相似度矩阵的 KNN 稀疏连边
-    embedder = _get_chunk_embedder()
-    if not CLEAN_GRAPH_MODE and embedder is not None and len(context_texts) > 1:
+    if not skip_knn:
+        embedder = _get_chunk_embedder()
+    if not skip_knn and not CLEAN_GRAPH_MODE and embedder is not None and len(context_texts) > 1:
         with torch.no_grad():
             embs = embedder.encode(context_texts, convert_to_tensor=True, show_progress_bar=False)
             embs = torch.nn.functional.normalize(embs, p=2, dim=1)
             sim_matrix = torch.mm(embs, embs.t())
 
         for i in range(len(valid_context_titles)):
-            k_val = min(3, len(valid_context_titles))
+            k_val = min(5, len(valid_context_titles))
             scores, indices = torch.topk(sim_matrix[i], k=k_val)
             for score, j in zip(scores, indices):
                 if i < j and score.item() > SEMANTIC_THRESHOLD:

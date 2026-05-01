@@ -1,0 +1,36 @@
+Using device: cuda
+Loading precomputed embeddings from C:\Users\ASUS\Downloads\2wikimultihop-main\2wikimultihop-main\artifacts\precomputed_embs.pt...
+Loading graphs...
+Calculating global positive weight...
+Dataset stats: 476344 pos, 384639 neg. Global pos_weight set to 2.00
+Subsampled training graphs: 3395 (ratio=0.3)
+Starting training...
+epoch 1/50 train_loss=0.4408 val_loss=0.4187 val_f1=0.7060 val_rec=1.0000 val_prec=0.5456 lr=8.00e-05 (58.3s)
+  * New best val_f1: 0.7060
+epoch 2/50 train_loss=0.3361 val_loss=0.2215 val_f1=0.7256 val_rec=0.9438 val_prec=0.5894 lr=1.20e-04 (57.5s)
+  * New best val_f1: 0.7256
+epoch 3/50 train_loss=0.2464 val_loss=0.2221 val_f1=0.7127 val_rec=0.9484 val_prec=0.5708 lr=1.60e-04 (57.7s)
+epoch 4/50 train_loss=0.2409 val_loss=0.2174 val_f1=0.7256 val_rec=0.9438 val_prec=0.5894 lr=2.00e-04 (53.0s)
+epoch 5/50 train_loss=0.2358 val_loss=0.2145 val_f1=0.7278 val_rec=0.9530 val_prec=0.5887 lr=2.00e-04 (463.3s)
+  * New best val_f1: 0.7278
+epoch 6/50 train_loss=0.2329 val_loss=0.2104 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=2.00e-04 (59.3s)
+epoch 7/50 train_loss=0.2292 val_loss=0.2078 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.99e-04 (520.9s)
+epoch 8/50 train_loss=0.2235 val_loss=0.1987 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.98e-04 (106.9s)
+epoch 9/50 train_loss=0.2201 val_loss=0.1999 val_f1=0.7106 val_rec=0.9536 val_prec=0.5663 lr=1.96e-04 (55.6s)
+epoch 10/50 train_loss=0.2145 val_loss=0.1941 val_f1=0.7467 val_rec=0.6322 val_prec=0.9118 lr=1.94e-04 (97.3s)
+  * New best val_f1: 0.7467
+epoch 11/50 train_loss=0.2123 val_loss=0.1934 val_f1=0.7062 val_rec=0.8841 val_prec=0.5880 lr=1.91e-04 (581.1s)
+epoch 12/50 train_loss=0.2123 val_loss=0.1928 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.88e-04 (416.8s)
+epoch 13/50 train_loss=0.2114 val_loss=0.1946 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.85e-04 (60.5s)
+epoch 14/50 train_loss=0.2113 val_loss=0.1891 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.81e-04 (58.9s)
+epoch 15/50 train_loss=0.2102 val_loss=0.1929 val_f1=0.7070 val_rec=0.9313 val_prec=0.5698 lr=1.77e-04 (545.1s)
+epoch 16/50 train_loss=0.2111 val_loss=0.1891 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.72e-04 (59.4s)
+epoch 17/50 train_loss=0.2091 val_loss=0.1880 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.67e-04 (61.1s)
+epoch 18/50 train_loss=0.2122 val_loss=0.1931 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.62e-04 (59.8s)
+epoch 19/50 train_loss=0.2071 val_loss=0.1883 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.56e-04 (365.0s)
+epoch 20/50 train_loss=0.2121 val_loss=0.1891 val_f1=0.7069 val_rec=0.9310 val_prec=0.5697 lr=1.50e-04 (58.5s)
+  Early stopping at epoch 20 (patience=10)
+Loaded best model with val_f1=0.7467
+saved: artifacts/path_gat.pt
+
+=== EXIT CODE: 0 ===

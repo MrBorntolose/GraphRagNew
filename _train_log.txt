@@ -1,0 +1,27 @@
+﻿Using device: cuda
+Loading precomputed embeddings from artifacts\precomputed_embs.pt...
+Loading graphs...
+Calculating global positive weight...
+Dataset stats: 476344 pos, 384639 neg. Global pos_weight set to 0.81
+Starting training...
+epoch 1/2 train_loss=0.1861 val_loss=0.1345 val_f1=0.3246 val_rec=0.1938 val_prec=1.0000 lr=1.00e-04 (72.4s)
+python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 139
++ ... ihop-main"; & "D:\python_env\Anaconda3\python.exe" 
+-u experiments\tra ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback ( 
+   most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\ASUS\Downloads\2wikimultihop-main\2wikim
+ultihop-main\experiments\train_path_gat.py", line 435, in
+ <module>
+    main()
+  File "C:\Users\ASUS\Downloads\2wikimultihop-main\2wikim
+ultihop-main\experiments\train_path_gat.py", line 409, in
+ main
+    print(f"  \u2713 New best val_f1: {best_val_f1:.4f}")
+UnicodeEncodeError: 'gbk' codec can't encode character '\
+u2713' in position 2: illegal multibyte sequence

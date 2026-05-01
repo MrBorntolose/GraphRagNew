@@ -1,0 +1,14 @@
+device: cuda
+cfg: {'emb_dim': 384, 'hidden_dim': 256, 'heads': 4}
+Model loaded
+Embs loaded
+Graph: 43 nodes, 39 edges, 57 paths
+x: torch.Size([43, 384]), q_emb: torch.Size([1, 384])
+edges: 121, e_attrs: 121
+edge_index: torch.Size([2, 121]), edge_attr: torch.Size([121, 384])
+p_nodes: 57
+p_tensor: torch.Size([57, 3]), p_mask: torch.Size([57, 3])
+q_expanded_path: torch.Size([57, 384]), q_expanded_node: torch.Size([43, 384])
+Running model forward pass...
+Scores: [0.8142115473747253, 0.1535339653491974, 0.16504764556884766, 0.16081134974956512, 0.16018187999725342]
+SUCCESS!

@@ -1,0 +1,17 @@
+Model cfg: {'emb_dim': 384, 'hidden_dim': 256, 'heads': 4}
+Model loaded successfully!
+Question: Who is the mother of the director of film Polish-Russian War (Film)?
+Graph: 43 nodes, 39 edges, 57 paths
+Node titles sample: ['National_Film_School_in_Łódź', 'Polish-Russian War (film)', 'Kalem_Company']
+x shape: torch.Size([43, 384])
+q_emb shape: torch.Size([1, 384])
+rel_list: ['hyperlink', 'semantic_knn', 'self_loop']
+edges: 121, e_attrs: 121
+p_nodes count: 57
+p_tensor shape: torch.Size([57, 3]), p_mask shape: torch.Size([57, 3])
+edge_index shape: torch.Size([2, 121])
+e_attrs shape: torch.Size([121, 384])
+q_emb expanded path: torch.Size([57, 384])
+q_emb expanded node: torch.Size([43, 384])
+Scores sample: [0.814211905002594, 0.15402188897132874, 0.1655869036912918, 0.16099804639816284, 0.16027885675430298]
+Inference PASSED!

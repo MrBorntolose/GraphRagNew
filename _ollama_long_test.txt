@@ -1,0 +1,3 @@
+Status: 200
+Time: 5.8s
+Response: {"answer": "no", "evidence_ids": ["[Polish-Russian War (Film)::0]"], "evidence_triples": [["Polish-Russian War (Film)", "director", "Xawery Zulawski"]]}
